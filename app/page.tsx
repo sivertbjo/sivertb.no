@@ -29,7 +29,7 @@ export default async function Home() {
     <main>
       <header>
         <h1 className="dot">Sivert Bjørnerås</h1>
-        <p className="muted">Founder of eusend. Oslo, Norway.</p>
+        <p className="muted">Oslo, Norway.</p>
       </header>
 
       <section>
@@ -86,7 +86,7 @@ export default async function Home() {
       </section>
 
       <footer>
-        <CopyEmail address="hello@eusend.dev" />
+        <CopyEmail address="sivert@eusend.dev" />
         <a className="link" href="https://github.com/sivertbjo">
           GitHub
         </a>
