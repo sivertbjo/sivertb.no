@@ -1,0 +1,207 @@
+/* The rules live in CLAUDE.md. Two sizes, two weights, 8px steps. */
+
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#fcfcfc, #111111);
+  --text: light-dark(#1a1a1a, #ededed);
+  --muted: light-dark(#6b6b6b, #9a9a9a);
+  --line: light-dark(#c4c4c4, #4a4a4a);
+  --accent: #e5352b;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  background: var(--bg);
+  color: var(--text);
+  font-size: 16px;
+  line-height: 24px;
+  -webkit-text-size-adjust: 100%;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background: var(--accent);
+  color: #fff;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+main {
+  max-width: 648px;
+  margin: 0 auto;
+  padding: 128px 24px 96px;
+}
+
+section,
+footer {
+  margin-top: 48px;
+}
+
+header + section {
+  margin-top: 32px;
+}
+
+h1,
+h2 {
+  font-size: inherit;
+  font-weight: 500;
+}
+
+h2 {
+  margin-bottom: 8px;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+p + p {
+  margin-top: 16px;
+}
+
+header p {
+  margin-top: 0;
+}
+
+a,
+button {
+  color: inherit;
+  font: inherit;
+  text-decoration: none;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+/* On-air light. Hangs in the margin so the text keeps its left edge. */
+.dot {
+  position: relative;
+}
+
+.dot::before {
+  content: '';
+  position: absolute;
+  top: 8px;
+  left: -16px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.link {
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  transition: text-decoration-color 150ms;
+}
+
+.link:hover,
+button:hover .link {
+  text-decoration-color: currentColor;
+}
+
+.list {
+  list-style: none;
+}
+
+.list a {
+  display: grid;
+  gap: 0 24px;
+  align-items: baseline;
+  padding: 8px 0;
+  transition: opacity 150ms;
+}
+
+.projects a {
+  grid-template-columns: 96px 1fr;
+}
+
+.writing a {
+  grid-template-columns: 1fr auto;
+}
+
+time {
+  line-height: 16px;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (hover: hover) {
+  .list:has(a:hover) a:not(:hover) {
+    opacity: 0.5;
+  }
+}
+
+footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+}
+
+.copy {
+  display: grid;
+  justify-items: start;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.copy > span {
+  grid-area: 1 / 1;
+}
+
+.copy[data-copied='false'] > :last-child,
+.copy[data-copied='true'] > :first-child {
+  visibility: hidden;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+@media (max-width: 480px) {
+  main {
+    padding-top: 64px;
+    padding-bottom: 64px;
+  }
+
+  .projects a {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media print {
+  :root {
+    color-scheme: light;
+    --bg: #fff;
+  }
+
+  main {
+    padding: 0;
+  }
+
+  .list a::after {
+    content: attr(href);
+    grid-column: 1 / -1;
+    color: var(--muted);
+    font-size: 14px;
+  }
+}
