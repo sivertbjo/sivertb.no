@@ -2,10 +2,10 @@
 
 :root {
   color-scheme: light dark;
-  --bg: light-dark(#fcfcfc, #111111);
-  --text: light-dark(#1a1a1a, #ededed);
-  --muted: light-dark(#6b6b6b, #9a9a9a);
-  --line: light-dark(#c4c4c4, #4a4a4a);
+  --bg: light-dark(#fbfaf8, #141210);
+  --text: light-dark(#1c1a18, #e9e6e1);
+  --muted: light-dark(#6b6762, #9e9890);
+  --line: light-dark(#c6c2bc, #48433e);
   --accent: #e5352b;
 }
 
@@ -85,18 +85,13 @@ button {
   color: var(--muted);
 }
 
-/* On-air light. Hangs in the margin so the text keeps its left edge. */
-.dot {
-  position: relative;
-}
-
+/* On-air light, above the name. */
 .dot::before {
   content: '';
-  position: absolute;
-  top: 8px;
-  left: -16px;
-  width: 8px;
-  height: 8px;
+  display: block;
+  width: 24px;
+  height: 24px;
+  margin-bottom: 24px;
   border-radius: 50%;
   background: var(--accent);
 }

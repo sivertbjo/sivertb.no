@@ -14,14 +14,23 @@ export default function OpenGraphImage() {
         flexDirection: 'column',
         justifyContent: 'flex-end',
         padding: 96,
-        background: '#fcfcfc',
-        color: '#1a1a1a',
+        background: '#fbfaf8',
+        color: '#1c1a18',
         fontSize: 48,
         lineHeight: 1.4,
       }}
     >
+      <div
+        style={{
+          width: 96,
+          height: 96,
+          marginBottom: 48,
+          borderRadius: 48,
+          background: '#e5352b',
+        }}
+      />
       <div>Sivert Bjørnerås</div>
-      <div style={{ color: '#6b6b6b' }}>Founder of eusend. Oslo, Norway.</div>
+      <div style={{ color: '#6b6762' }}>Founder of eusend. Oslo, Norway.</div>
     </div>,
     size,
   )
