@@ -1,5 +1,6 @@
 import { getLatestRelease, getRoadworks } from '../lib/live'
 import { CopyEmail } from './copy-email'
+import { Dot } from './dot'
 
 const posts = [
   {
@@ -28,7 +29,8 @@ export default async function Home() {
   return (
     <main>
       <header>
-        <h1 className="dot">Sivert Bjørnerås</h1>
+        <Dot />
+        <h1>Sivert Bjørnerås</h1>
         <p className="muted">Oslo, Norway.</p>
       </header>
 
