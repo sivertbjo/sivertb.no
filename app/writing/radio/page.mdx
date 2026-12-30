@@ -1,0 +1,70 @@
+export const metadata = {
+  title: "How audio forced me into IT – Sivert Bjørnerås",
+  description:
+    "How a listening test for my Bachelor’s thesis got me into code, and eventually into running mail servers.",
+  alternates: { canonical: "/writing/radio" },
+  openGraph: {
+    type: "article",
+    url: "/writing/radio",
+    siteName: "Sivert Bjørnerås",
+    images: "/opengraph-image",
+  },
+};
+
+# How audio forced me into IT
+
+<PostMeta date="2026-12-30" />
+
+When I got into audio through music and bands at around age 13, I had no idea how IT was transforming audio engineering into what it is today. I thought it was just running cables and riding faders, which is what I essentially did for a few years.
+
+I never planned on getting into code. I just kept needing things that turned out to require it.
+
+## Fake reverb, real problems
+
+After upper secondary school, I only knew that I liked music and playing my guitar, which is why I decided to do a one year study in music production and audio engineering in Oslo. Well, that one year turned into three and a Bachelor's degree.
+
+For my Bachelor's thesis, I was comparing [convolution reverb](https://www.liquidsonics.com/what-is-convolution-reverb/) against natural reverb - basically fake reverb against real, to see if people could notice the difference. I realized I needed some sort of listening test to get the results.
+
+My professor suggested just passing my laptop around with a headset. That meant I had to meet up with a lot of people and spend a lot of time setting up my laptop and waiting for them to fill out a form. So I decided to put the test online instead. I guess this was the turning point in my dev "career".
+
+## What the hell is GitHub?
+
+I had very little coding experience. I was lucky enough to have been taught coding in [ActionScript](https://en.wikipedia.org/wiki/ActionScript) in my elective subjects in school, but that wasn't exactly cutting edge even at that time. However, it did give me a basic understanding of object oriented programming. So after hours of swearing and copying stuff from StackOverflow, I was able to spin up a simple audio [ABX-test](https://en.wikipedia.org/wiki/ABX_test) using basic HTML/CSS, hosting it at some sketchy looking free-domain website.
+
+I used GitHub together with StackOverflow, and at first I thought it was some scary hacker hangout. Code everywhere, and I understood none of it. I did however learn `git add -A`, `git commit -m <message>` and `git push` - which is what I use 99.99% of the time today.
+
+Coming from audio, where version control means `mix_final_v2.wav`, `mix_final_REALLY_FINAL.wav` and `mix_FINAL_FINAL_USE_THIS.wav`, it was actually a pretty good idea. Now the scary hacker hangout is where all my code lives.
+
+Back then, I still didn’t think of myself as a developer. I just needed my test results. (Most people could hear the difference, by the way.)
+
+Then it happened again. After my studies, around 2020, I wanted to get into mixing music. I needed a way for someone to contact me, so I used HTML again, but this time I got into using [Bootstrap](https://getbootstrap.com/) for design, which was an eye-opener in terms of development speed for me.
+
+## Cables, but the other kind
+
+Then I started working as an audio engineer at P4, Norway’s biggest commercial radio station. This time I didn’t have to go looking for IT. It was everywhere.
+
+That was in 2022. I had mostly worked in music studios and with live sound, so broadcast was a new chapter for me. There are still cables and faders, but 13 year old me would be surprised to see that most of the cabling in the studios is CAT6. A lot of the job is monitoring, and not actively mixing or being hands-on with equipment.
+
+Whenever we have an outage today (humblebrag: very rarely), it's almost always an IT problem. It could come down to a broken RJ45 clip causing an important cable to come loose or a server crash in our audio system. We use [AES67](https://en.wikipedia.org/wiki/AES67), which sends audio over the network. It needs every device to agree on the exact time, using something called [PTP](https://en.wikipedia.org/wiki/Precision_Time_Protocol). If the clocks drift even slightly, the whole audio playout could go down. Don't ask me how I learned that.
+
+## Move your car!
+
+At 25, I bought my first car. A shitty, blue Toyota Aygo 2011 - many would probably refer to it as a clown car or an old person's car.
+
+Living in Oslo is great, but having your car street parked causes some stress. You get no digital communication if you need to move your car - you have to watch the street signs, even if you're away on holiday. Good luck.
+
+So in late 2023, I built [FlyttBilen](https://www.flyttbilen.no) ("move your car"). It’s free, based on open data, and it pings car owners in Oslo before there’s roadwork in their street. It was my first Next.js project, with a database, Tailwind, real users, the works. It actually saved me from fines during spring cleaning several times.
+
+Email quickly became a sore point, as I couldn't afford to keep sending it to hundreds of users.
+
+## So now I run mail servers
+
+I first tried Amazon SES, which is cheap. But Amazon is a US company, so under the [CLOUD Act](https://en.wikipedia.org/wiki/CLOUD_Act), US authorities can demand the data even when the servers are in Europe.
+
+I didn't like that, and I figured I wasn't the only one. So once again, I needed something and ended up building it myself. Now I run my own mail servers in the EU, which is not exactly what I had in mind when I picked up the guitar.
+
+It's called [eusend](https://eusend.dev), and it's weirdly similar to P4: a lot of monitoring, and hoping nothing goes quiet. When something does, it's almost always an IT problem. The difference is that now it's *my* IT problem.
+
+So yeah, audio kind of forced me into IT, but I don't mind. It's been fun.
+
+At 13, I thought audio was just running cables and riding faders. I wasn't completely wrong. There are just more kinds of cables now.

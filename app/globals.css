@@ -6,6 +6,7 @@
   --text: light-dark(#1c1a18, #e9e6e1);
   --muted: light-dark(#6b6762, #9e9890);
   --line: light-dark(#c6c2bc, #48433e);
+  --code: light-dark(#efece7, #26221f);
   --accent: #e5352b;
 }
 
@@ -105,13 +106,66 @@ button {
   background: var(--accent);
 }
 
+/* A channel fader for the intro. Four stops, 36px apart. */
+header {
+  position: relative;
+}
+
+.fader {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  display: grid;
+  justify-items: end;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+.fader input {
+  width: 120px;
+  height: 24px;
+  appearance: none;
+  background:
+    linear-gradient(var(--muted), var(--muted)) center / 108px 1px no-repeat,
+    repeating-linear-gradient(90deg, var(--line) 0 1px, transparent 1px 36px) 6px center / 109px 12px
+      no-repeat;
+  cursor: grab;
+}
+
+.fader input:active {
+  cursor: grabbing;
+}
+
+.fader input::-webkit-slider-thumb {
+  appearance: none;
+  width: 12px;
+  height: 24px;
+  border: 0;
+  border-radius: 2px;
+  background: linear-gradient(90deg, transparent 5px, var(--bg) 5px 7px, transparent 7px) var(--text);
+}
+
+.fader input::-moz-range-thumb {
+  width: 12px;
+  height: 24px;
+  border: 0;
+  border-radius: 2px;
+  background: linear-gradient(90deg, transparent 5px, var(--bg) 5px 7px, transparent 7px) var(--text);
+}
+
+@media print {
+  .fader {
+    display: none;
+  }
+}
+
 ::highlight(hit) {
   color: var(--accent);
 }
 
 .link {
   text-decoration: underline;
-  text-decoration-color: var(--line);
+  text-decoration-color: var(--muted);
   text-decoration-thickness: 1px;
   text-underline-offset: 4px;
   transition: text-decoration-color 150ms;
@@ -152,6 +206,94 @@ time {
   .list:has(a:hover) a:not(:hover) {
     opacity: 0.5;
   }
+}
+
+/* Posts, written in MDX. Long text needs clearer headings than the homepage. */
+.post > * + * {
+  margin-top: 16px;
+}
+
+.post > .meta {
+  margin-top: 0;
+  font-family: ui-monospace, 'Cascadia Code', Menlo, Consolas, monospace;
+  font-size: 14px;
+}
+
+.meta a:hover {
+  color: var(--text);
+}
+
+.post > .meta + * {
+  margin-top: 32px;
+}
+
+.post > h2 {
+  margin-top: 48px;
+}
+
+.post > h2 + * {
+  margin-top: 0;
+}
+
+.post h1 {
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 32px;
+  text-wrap: balance;
+}
+
+.post h2 {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.post strong {
+  font-weight: 600;
+}
+
+.post ul,
+.post ol {
+  padding-left: 24px;
+}
+
+.post li::marker {
+  color: var(--muted);
+}
+
+.post blockquote {
+  padding-left: 24px;
+  border-left: 1px solid var(--line);
+  color: var(--muted);
+}
+
+.post code {
+  font-family: ui-monospace, 'Cascadia Code', Menlo, Consolas, monospace;
+  font-size: 14px;
+  line-height: 16px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: var(--code);
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+.post pre {
+  overflow-x: auto;
+  padding: 16px;
+  border-radius: 8px;
+  background: var(--code);
+}
+
+.post pre code {
+  padding: 0;
+  background: none;
+  line-height: 24px;
+}
+
+.post img {
+  display: block;
+  max-width: 100%;
+  height: auto;
 }
 
 footer {
