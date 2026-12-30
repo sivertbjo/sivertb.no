@@ -8,7 +8,7 @@ const names = ["Dead air", "Short", "Normal", "Long"];
 
 /** Name and intro. The fader sets how much of it you get. */
 export function Bio() {
-  const [level, setLevel] = useState(2);
+  const [level, setLevel] = useState(1);
 
   return (
     <>
@@ -43,14 +43,18 @@ export function Bio() {
 
         {level >= 2 && (
           <>
-            <p>I run eusend, an email API that lives on its own servers in the EU.</p>
             <p>
-              I also make FlyttBilen (“move your car”), which warns car owners in Oslo before
-              there’s roadwork in their street. It’s free, and it has saved me from a few fines too.
+              I run eusend, an email API that lives on its own servers in the
+              EU.
             </p>
             <p>
-              The rest of the time I’m an audio engineer at P4, Norway’s biggest commercial radio
-              station.
+              I also make FlyttBilen (“move your car”), which warns car owners
+              in Oslo before there’s roadwork in their street. It’s free, and it
+              has saved me from a few fines too.
+            </p>
+            <p>
+              The rest of the time I’m an audio engineer at P4, Norway’s biggest
+              commercial radio station.
             </p>
           </>
         )}
